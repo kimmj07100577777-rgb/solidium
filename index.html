@@ -316,7 +316,7 @@ footer{background:var(--deep);color:#fff;font-size:15.500px}footer .in{padding-b
   const hd=$('#hd'),mb=$('#mb'),sub=$('#sub'),tabs=$('#tabs');
 
   // 사진 자리: 파일이 있으면 채우고, 없으면 안내 문구를 그대로 둡니다
-  const fill=el=>{const src=el.dataset.src,im=new Image();im.alt='';im.onload=()=>{if(el.dataset.src!==src)return;el.querySelector(':scope>img')?.remove();el.prepend(im);el.classList.add('has')};im.src=src};
+  const fill=el=>{const src=el.dataset.src,im=new Image();im.alt='';im.onload=()=>{if(el.dataset.src!==src)return;el.querySelector(':scope>img')?.remove();el.prepend(im);el.classList.add('has')};im.onerror=()=>{im.onerror=null;im.src=src.split('/').pop()};im.src=src};
 
   // 하단 사이트맵은 상단 메뉴에서 가져옵니다
   $$('#nav>li').forEach(li=>{const d=document.createElement('div'),b=document.createElement('b');b.textContent=li.firstElementChild.textContent;d.append(b,...[...li.querySelectorAll(':scope ul a')].map(a=>a.cloneNode(true)));$('#map').append(d)});
